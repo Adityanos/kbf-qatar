@@ -1,96 +1,166 @@
-import Link from "next/link";
-import { MapPin, ArrowRight, Mail, Phone } from "lucide-react";
+"use client";
+
+import { useState } from "react";
 
 export function ContactPreview() {
-  return (
-    <section className="bg-ivory py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-          {/* Left: visual map block */}
-          <div className="relative rounded-2xl overflow-hidden bg-ink aspect-[4/3] flex items-center justify-center">
-            <div
-              className="absolute inset-0"
-              style={{ background: "linear-gradient(135deg, #1c1c1c 0%, #0f0f0f 100%)" }}
-            />
-            <div
-              className="absolute inset-0 opacity-[0.04]"
-              style={{
-                backgroundImage: `
-                  linear-gradient(rgba(171,191,59,0.5) 1px, transparent 1px),
-                  linear-gradient(90deg, rgba(171,191,59,0.5) 1px, transparent 1px)
-                `,
-                backgroundSize: "40px 40px",
-              }}
-              aria-hidden="true"
-            />
-            {/* Pin */}
-            <div className="relative z-10 flex flex-col items-center gap-4 text-center px-8">
-              <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center shadow-xl shadow-accent/20">
-                <MapPin className="w-6 h-6 text-ink" />
-              </div>
-              <div>
-                <p className="text-white font-semibold text-base mb-1">KBF Qatar Office</p>
-                <p className="text-white/40 text-sm leading-relaxed">
-                  IICC, Hilal, Doha, Qatar
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 800));
+    setSubmitted(true);
+    setLoading(false);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setForm((p) => ({ ...p, [name]: value }));
+  };
+
+  return (
+    <section className="min-h-screen bg-ink flex flex-col justify-center">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-24 lg:py-[120px] w-full">
+
+        {/* Eyebrow */}
+        <p className="text-accent text-[11px] tracking-[3px] uppercase font-light mb-8">
+          Contact
+        </p>
+
+        {/* Heading */}
+        <h2
+          className="font-display font-normal text-white leading-[1.15] tracking-tight mb-20"
+          style={{ fontSize: "clamp(30px, 4.5vw, 64px)" }}
+        >
+          We&apos;d love to hear from you
+        </h2>
+
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+
+          {/* Left: contact details */}
+          <div className="flex flex-col gap-10">
+            {[
+              {
+                label: "Email",
+                value: "kbf@kbfqatar.com",
+                href: "mailto:kbf@kbfqatar.com",
+                external: false,
+              },
+              {
+                label: "Phone",
+                value: "+974 6626 7160",
+                href: "tel:+97466267160",
+                external: false,
+              },
+              {
+                label: "Office",
+                value: "IICC, Nuaija, Al Thumama, Doha, Qatar",
+                href: "https://maps.app.goo.gl/t9Pht1HGgaWBDFLF7",
+                external: true,
+              },
+            ].map(({ label, value, href, external }) => (
+              <div key={label}>
+                <p className="text-accent text-[11px] tracking-[3px] uppercase font-light mb-3">
+                  {label}
                 </p>
+                <a
+                  href={href}
+                  className="text-[#777] text-[16px] leading-relaxed hover:text-white transition-colors duration-200"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {value}
+                </a>
               </div>
-              <a
-                href="https://maps.app.goo.gl/t9Pht1HGgaWBDFLF7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-accent text-ink text-xs font-semibold px-4 py-2 rounded-lg hover:bg-accent-dark transition-colors duration-200"
-              >
-                Open in Maps
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            ))}
           </div>
 
-          {/* Right: contact info + CTA */}
+          {/* Right: minimal form */}
           <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="h-px w-8 bg-accent" />
-              <span className="text-text-muted text-xs font-semibold tracking-[0.15em] uppercase">
-                Contact
-              </span>
-            </div>
-
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-light text-ink leading-[1.2] tracking-tight mb-6">
-              We&apos;d love to{" "}
-              <span className="font-semibold">hear from you</span>
-            </h2>
-
-            <p className="text-text-secondary text-base leading-relaxed mb-10">
-              Whether you want to join KBF Qatar, enquire about programs, or
-              explore sponsorship opportunities — our team is ready to help.
-            </p>
-
-            <div className="flex flex-col gap-4 mb-10">
-              <a href="mailto:kbf@kbfqatar.com" className="flex items-center gap-3 group">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-                  <Mail className="w-4 h-4 text-accent" />
+            {submitted ? (
+              <div className="pt-4">
+                <p className="text-accent text-[11px] tracking-[3px] uppercase font-light mb-5">
+                  Message Sent
+                </p>
+                <p className="text-[#777] text-[16px] leading-relaxed mb-8">
+                  Thank you. We&apos;ll be in touch within 1–2 business days.
+                </p>
+                <button
+                  onClick={() => { setSubmitted(false); setForm({ name: "", email: "", message: "" }); }}
+                  className="text-[11px] tracking-[2px] uppercase text-white/30 hover:text-accent transition-colors duration-200"
+                  style={{ borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "2px" }}
+                >
+                  Send another →
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+                <BottomBorderInput
+                  type="text" name="name" placeholder="Your Name"
+                  value={form.name} onChange={handleChange} required
+                />
+                <BottomBorderInput
+                  type="email" name="email" placeholder="Email Address"
+                  value={form.email} onChange={handleChange} required
+                />
+                <BottomBorderTextarea
+                  name="message" placeholder="Message" rows={4}
+                  value={form.message} onChange={handleChange} required
+                />
+                <div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="inline-flex items-center justify-center bg-accent text-ink text-[11px] tracking-[2px] uppercase px-8 py-4 font-medium hover:bg-accent-dark transition-colors duration-200 disabled:opacity-60"
+                  >
+                    {loading ? "Sending…" : "Send Message"}
+                  </button>
                 </div>
-                <span className="text-ink text-sm group-hover:text-accent transition-colors duration-200">kbf@kbfqatar.com</span>
-              </a>
-              <a href="tel:+97466267160" className="flex items-center gap-3 group">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors duration-200">
-                  <Phone className="w-4 h-4 text-accent" />
-                </div>
-                <span className="text-ink text-sm group-hover:text-accent transition-colors duration-200">+974 6626 7160</span>
-              </a>
-            </div>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-ink border-b border-ink/25 pb-px hover:border-accent hover:text-accent transition-all duration-200"
-            >
-              Send us a message
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              </form>
+            )}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function BottomBorderInput({
+  type, name, placeholder, value, onChange, required,
+}: {
+  type: string; name: string; placeholder: string;
+  value: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; required?: boolean;
+}) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <input
+      type={type} name={name} placeholder={placeholder}
+      value={value} onChange={onChange} required={required}
+      className="w-full bg-transparent text-white text-[16px] py-3 focus:outline-none placeholder:text-[#3a3a3a] transition-colors duration-200"
+      style={{ borderBottom: `1px solid ${focused ? "#abbf3b" : "#2a2a2a"}` }}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    />
+  );
+}
+
+function BottomBorderTextarea({
+  name, placeholder, value, onChange, rows, required,
+}: {
+  name: string; placeholder: string;
+  value: string; onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+  rows?: number; required?: boolean;
+}) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <textarea
+      name={name} placeholder={placeholder} rows={rows}
+      value={value} onChange={onChange} required={required}
+      className="w-full bg-transparent text-white text-[16px] py-3 focus:outline-none resize-none placeholder:text-[#3a3a3a] transition-colors duration-200"
+      style={{ borderBottom: `1px solid ${focused ? "#abbf3b" : "#2a2a2a"}` }}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    />
   );
 }

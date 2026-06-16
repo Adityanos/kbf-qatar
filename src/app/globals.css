@@ -1,51 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-sans:    var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono:    var(--font-geist-mono), 'Courier New', monospace;
+  --font-display: var(--font-playfair), 'Georgia', 'Times New Roman', serif;
 
-  /* ── KBF Qatar Premium Design Tokens ── */
+  /* Brand accent */
+  --color-accent:       #abbf3b;
+  --color-accent-dark:  #8fa32e;
+  --color-accent-muted: #d4e07a;
 
-  /* Brand */
-  --color-accent:       #abbf3b;   /* olive-lime green — primary brand accent */
-  --color-accent-dark:  #8fa32e;   /* darker accent for hover */
-  --color-accent-muted: #d4e07a;   /* lighter accent for backgrounds */
+  /* Dark / ink */
+  --color-ink:        #0d0d0d;
+  --color-ink-soft:   #1a1a1a;
+  --color-ink-border: #222222;
 
-  /* Ink / dark */
-  --color-ink:       #0f0f0f;   /* near-black for text and dark sections */
-  --color-ink-soft:  #1c1c1c;   /* slightly lifted dark */
-  --color-ink-light: #2d2d2d;   /* card dark bg */
-
-  /* Cream / warm backgrounds */
-  --color-cream:  #f8f5ef;   /* primary warm background */
-  --color-ivory:  #faf8f3;   /* slightly lighter cream */
-  --color-sand:   #ede9e1;   /* medium warm tone */
-  --color-stone:  #ddd8cf;   /* borders and dividers */
+  /* Light / cream */
+  --color-cream:  #f5f2eb;
+  --color-ivory:  #faf8f3;
+  --color-sand:   #ede9e1;
+  --color-stone:  #ddd8cf;
 
   /* Text */
-  --color-text-primary:   #0f0f0f;
+  --color-text-primary:   #0d0d0d;
   --color-text-secondary: #4a4540;
   --color-text-muted:     #8a8278;
-
-  /* Shadows */
-  --shadow-card:       0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 6px 0 rgb(0 0 0 / 0.06);
-  --shadow-card-hover: 0 8px 30px -4px rgb(0 0 0 / 0.12), 0 2px 8px -2px rgb(0 0 0 / 0.08);
-  --shadow-nav:        0 1px 0 0 #ddd8cf;
-
-  /* Border radius */
-  --radius-sm:   0.25rem;
-  --radius-md:   0.5rem;
-  --radius-lg:   0.75rem;
-  --radius-xl:   1rem;
-  --radius-2xl:  1.5rem;
-  --radius-full: 9999px;
 }
 
 :root {
-  --background: #faf8f3;
-  --foreground: #0f0f0f;
+  --background: #f5f2eb;
+  --foreground: #0d0d0d;
 }
 
 *, *::before, *::after {
@@ -69,40 +54,31 @@ body {
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* Selection */
 ::selection {
   background-color: #abbf3b;
-  color: #0f0f0f;
+  color: #0d0d0d;
 }
 
-/* Focus ring */
 :focus-visible {
   outline: 2px solid #abbf3b;
   outline-offset: 3px;
-  border-radius: 3px;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: #f8f5ef; }
+::-webkit-scrollbar-track { background: #f5f2eb; }
 ::-webkit-scrollbar-thumb { background: #c8c3ba; border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: #8a8278; }
 
-/* Custom keyframes */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.5; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

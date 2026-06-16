@@ -4,9 +4,7 @@ import { AboutPreview } from "@/components/home/AboutPreview";
 import { FeatureCards } from "@/components/home/FeatureCards";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
 import { MembershipCTA } from "@/components/home/MembershipCTA";
-import { SponsorCTA } from "@/components/home/SponsorCTA";
 import { ContactPreview } from "@/components/home/ContactPreview";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
 
 export const metadata: Metadata = {
   title: "Kerala Business Forum Qatar | KBF Qatar",
@@ -22,9 +20,7 @@ export default function HomePage() {
       <FeatureCards />
       <ProgramsSection />
       <MembershipCTA />
-      <SponsorCTA />
       <ContactPreview />
-      <NewsletterSection />
     </>
   );
 }

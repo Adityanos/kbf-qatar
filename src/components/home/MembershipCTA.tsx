@@ -1,73 +1,68 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const benefits = [
-  "Exclusive networking with 280+ members",
-  "Access to all training and education programs",
-  "Business visibility within the KBF community",
-  "Priority access to flagship events",
-  "Member directory listing",
+  "Access to 280+ professional network",
+  "Monthly training sessions and workshops",
+  "Annual Conclave invitation",
+  "Business directory listing",
+  "Exclusive member networking events",
+  "Awards and recognition programs",
 ];
 
 export function MembershipCTA() {
   return (
-    <section className="bg-cream py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="min-h-screen bg-cream flex flex-col justify-center">
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-24 lg:py-[120px] w-full">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
-          {/* Left: content */}
+          {/* Left: heading + copy + CTA */}
           <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="h-px w-8 bg-accent" />
-              <span className="text-text-muted text-xs font-semibold tracking-[0.15em] uppercase">
-                Membership
-              </span>
-            </div>
-
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-light text-ink leading-[1.2] tracking-tight mb-6">
-              Become part of{" "}
-              <span className="font-semibold">KBF Qatar</span>
-            </h2>
-
-            <p className="text-text-secondary text-base leading-relaxed mb-10">
-              Join a community of 280+ Kerala business professionals in Qatar who
-              are growing together, supporting one another, and creating lasting
-              opportunities in Doha&apos;s business landscape.
+            <p className="text-accent text-[11px] tracking-[3px] uppercase font-light mb-8">
+              Membership
             </p>
-
-            <Button asChild size="lg" variant="dark">
-              <Link href="/membership" className="flex items-center gap-2">
+            <h2
+              className="font-display font-normal text-ink leading-[1.15] tracking-tight mb-7"
+              style={{ fontSize: "clamp(30px, 4vw, 54px)" }}
+            >
+              Join Kerala&apos;s most impactful business community in Qatar
+            </h2>
+            <p className="text-[#666] text-[16px] leading-[1.9] mb-10">
+              Membership is open to business professionals, entrepreneurs, and executives of Kerala origin based in Qatar. Applications are reviewed by the managing committee.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link
+                href="/membership"
+                className="inline-flex items-center justify-center bg-accent text-ink text-[11px] tracking-[2px] uppercase px-8 py-4 font-medium hover:bg-accent-dark transition-colors duration-200"
+              >
                 Apply for Membership
-                <ArrowRight className="w-4 h-4" />
               </Link>
-            </Button>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center text-[11px] tracking-[2px] uppercase px-8 py-4 text-ink/50 hover:text-ink transition-colors duration-200"
+                style={{ border: "1px solid rgba(0,0,0,0.15)" }}
+              >
+                Ask a Question
+              </Link>
+            </div>
           </div>
 
-          {/* Right: benefits card */}
-          <div className="bg-ink rounded-2xl p-8 lg:p-10">
-            <p className="text-accent text-xs font-semibold tracking-[0.15em] uppercase mb-6">
+          {/* Right: dark premium invite card */}
+          <div className="bg-ink p-10 lg:p-14">
+            <p className="text-accent text-[11px] tracking-[3px] uppercase font-light mb-8">
               Member Benefits
             </p>
-            <ul className="flex flex-col gap-4">
-              {benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-accent" />
-                  </span>
-                  <span className="text-white/70 text-sm leading-relaxed">{b}</span>
+            <ul className="flex flex-col gap-5 mb-10">
+              {benefits.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-4">
+                  <span className="text-accent text-[14px] flex-shrink-0 mt-0.5 leading-none">✦</span>
+                  <span className="text-white/50 text-[14px] leading-relaxed">{benefit}</span>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-8 pt-8 border-t border-white/8">
-              <Link
-                href="/membership"
-                className="text-accent text-sm font-medium flex items-center gap-2 hover:gap-3 transition-all duration-200"
-              >
-                View full membership details
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="pt-8" style={{ borderTop: "1px solid #1e1e1e" }}>
+              <p className="text-white/15 text-[11px] tracking-[2px] uppercase">
+                Membership by application and committee approval
+              </p>
             </div>
           </div>
         </div>
